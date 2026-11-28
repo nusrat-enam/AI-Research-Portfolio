@@ -1,0 +1,33 @@
+{
+  "candidates": [
+    {
+      "slug": "qwen25_3b",
+      "model": "Qwen/Qwen2.5-3B-Instruct",
+      "notes": [
+        "Baseline general instruct model already used in earlier local runs."
+      ]
+    },
+    {
+      "slug": "qwen25_coder_3b",
+      "model": "Qwen/Qwen2.5-Coder-3B-Instruct",
+      "notes": [
+        "Code-specialized 3B model; should be the cleanest next comparison for CodeQA."
+      ]
+    },
+    {
+      "slug": "qwen25_coder_7b_awq",
+      "model": "Qwen/Qwen2.5-Coder-7B-Instruct-AWQ",
+      "notes": [
+        "Quantized 7B code model; chosen to stay plausible on a 16 GB Ada GPU."
+      ]
+    },
+    {
+      "slug": "deepseek_r1_distill_qwen_7b",
+      "model": "deepseek-ai/DeepSeek-R1-Distill-Qwen-7B",
+      "notes": [
+        "DeepSeek recommends temperature around 0.6 and avoiding system prompts.",
+        "This run keeps the existing deterministic local harness for comparability, so treat the DeepSeek result as a constrained local comparison rather than a fully optimized setup."
+      ]
+    }
+  ]
+}

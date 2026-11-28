@@ -1,0 +1,106 @@
+{
+  "candidates": [
+    {
+      "slug": "qwen25_7b",
+      "model": "Qwen/Qwen2.5-7B-Instruct",
+      "notes": [
+        "Stable small-model DGX baseline for the 8B weight class on V100.",
+        "Default small-model candidate for the DGX weight-class run."
+      ],
+      "serving_overrides": {
+        "LAB_VLLM_MAX_NUM_SEQS": "4"
+      }
+    },
+    {
+      "slug": "qwen25_14b",
+      "model": "Qwen/Qwen2.5-14B-Instruct",
+      "notes": [
+        "Default DGX profile model for the 4 x 32 GB V100 host."
+      ]
+    },
+    {
+      "slug": "qwen25_32b",
+      "model": "Qwen/Qwen2.5-32B-Instruct",
+      "notes": [
+        "Largest realistic dense comparison model on the 4 x 32 GB V100 host."
+      ],
+      "serving_overrides": {
+        "LAB_VLLM_MAX_NUM_SEQS": "2"
+      }
+    },
+    {
+      "slug": "qwen25_72b_gptq_int4",
+      "model": "Qwen/Qwen2.5-72B-Instruct-GPTQ-Int4",
+      "notes": [
+        "Strongest realistic large-model comparison for this V100 DGX using Volta-supported GPTQ quantization.",
+        "Official Qwen GPTQ model card keeps the full 128K context window while reducing model weights to about 41.6 GB."
+      ],
+      "serving_overrides": {
+        "LAB_VLLM_MAX_NUM_SEQS": "1"
+      }
+    },
+    {
+      "slug": "qwen2_72b_gptq_int4",
+      "model": "Qwen/Qwen2-72B-Instruct-GPTQ-Int4",
+      "notes": [
+        "Second official 72B GPTQ instruct comparison from the earlier Qwen2 generation.",
+        "Useful as a same-weight counterpoint to Qwen2.5-72B-Instruct-GPTQ-Int4 while remaining realistic on 4 x 32 GB V100 GPUs."
+      ],
+      "serving_overrides": {
+        "LAB_VLLM_MAX_NUM_SEQS": "1"
+      }
+    },
+    {
+      "slug": "qwen25_coder_32b_gptq_int4",
+      "model": "Qwen/Qwen2.5-Coder-32B-Instruct-GPTQ-Int4",
+      "notes": [
+        "Code-focused large-model comparison that is more realistic on Volta than a dense 72B or 123B coder model."
+      ],
+      "serving_overrides": {
+        "LAB_VLLM_MAX_NUM_SEQS": "2"
+      }
+    },
+    {
+      "slug": "qwen25_coder_14b",
+      "model": "Qwen/Qwen2.5-Coder-14B-Instruct",
+      "notes": [
+        "Code-focused DGX candidate with more context headroom than the 32B code model."
+      ]
+    },
+    {
+      "slug": "llama33_70b",
+      "model": "meta-llama/Llama-3.3-70B-Instruct",
+      "notes": [
+        "Official Meta Llama 70B instruct candidate for the large-model weight class.",
+        "This model is gated on Hugging Face and uses dense fp16 weights on V100, so the DGX profile enables CPU offload and single-sequence serving."
+      ],
+      "serving_overrides": {
+        "LAB_VLLM_MAX_NUM_SEQS": "1",
+        "VLLM_GPU_MEMORY_UTILIZATION": "0.85",
+        "LAB_VLLM_MAX_MODEL_LEN": "65536",
+        "LAB_VLLM_CPU_OFFLOAD_GB": "16",
+        "LAB_VLLM_ENFORCE_EAGER": "1",
+        "LAB_VLLM_DISABLE_CUSTOM_ALL_REDUCE": "1",
+        "LAB_VLLM_ENABLE_CHUNKED_PREFILL": "0"
+      }
+    },
+    {
+      "slug": "deepseek_r1_distill_llama_70b",
+      "model": "deepseek-ai/DeepSeek-R1-Distill-Llama-70B",
+      "notes": [
+        "DeepSeek R1 distilled Llama 70B candidate for the large-model weight class.",
+        "This dense 70B model uses CPU offload and single-sequence serving to keep it realistic on the 4 x 32 GB V100 DGX."
+      ],
+      "serving_overrides": {
+        "LAB_VLLM_MAX_NUM_SEQS": "1",
+        "VLLM_GPU_MEMORY_UTILIZATION": "0.85",
+        "LAB_VLLM_MAX_MODEL_LEN": "65536",
+        "LAB_VLLM_CPU_OFFLOAD_GB": "16",
+        "LAB_VLLM_ENFORCE_EAGER": "1",
+        "LAB_VLLM_DISABLE_CUSTOM_ALL_REDUCE": "1",
+        "LAB_VLLM_ENABLE_CHUNKED_PREFILL": "0"
+        
+      }
+    }
+  ]
+}

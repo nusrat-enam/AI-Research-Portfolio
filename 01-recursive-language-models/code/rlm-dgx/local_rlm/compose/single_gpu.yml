@@ -1,0 +1,7 @@
+services:
+  vllm:
+    environment:
+      LAB_HARDWARE_PROFILE: single_gpu
+  lab:
+    environment:
+      LAB_HARDWARE_PROFILE: single_gpu

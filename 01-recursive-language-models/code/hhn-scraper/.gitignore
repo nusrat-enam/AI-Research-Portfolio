@@ -1,0 +1,6 @@
+data/
+__pycache__/
+*.pyc
+*.png
+scrivito_calls.json
+debug_page.html

@@ -1,0 +1,29 @@
+{
+  "models": [
+    "Qwen/Qwen2.5-14B-Instruct",
+    {
+      "model": "Qwen/Qwen2.5-32B-Instruct",
+      "serving_overrides": {
+        "LAB_VLLM_MAX_NUM_SEQS": "2"
+      }
+    },
+    {
+      "model": "Qwen/Qwen2.5-72B-Instruct-GPTQ-Int4",
+      "serving_overrides": {
+        "LAB_VLLM_MAX_NUM_SEQS": "1"
+      }
+    },
+    {
+      "model": "Qwen/Qwen2-72B-Instruct-GPTQ-Int4",
+      "serving_overrides": {
+        "LAB_VLLM_MAX_NUM_SEQS": "1"
+      }
+    },
+    {
+      "model": "Qwen/Qwen2.5-Coder-32B-Instruct-GPTQ-Int4",
+      "serving_overrides": {
+        "LAB_VLLM_MAX_NUM_SEQS": "2"
+      }
+    }
+  ]
+}

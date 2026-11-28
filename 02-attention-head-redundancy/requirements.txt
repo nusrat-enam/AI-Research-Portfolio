@@ -1,0 +1,10 @@
+torch
+transformer_lens
+einops
+jaxtyping
+numpy
+pandas
+scipy
+matplotlib
+seaborn
+tqdm

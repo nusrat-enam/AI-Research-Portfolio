@@ -1,0 +1,22 @@
+# Secrets — never commit
+.env
+Data_analysis/.env
+*.key
+credentials*.json
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Large / generated data (pickles, model weights, scraped PDFs)
+*.pkl
+*.safetensors
+*.pt
+*.ckpt
+01-recursive-language-models/code/hhn-scraper/data/
+
+# OS
+.DS_Store

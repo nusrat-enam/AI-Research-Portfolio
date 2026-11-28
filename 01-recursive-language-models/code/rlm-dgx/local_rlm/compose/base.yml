@@ -1,0 +1,72 @@
+services:
+  vllm:
+    image: ${VLLM_IMAGE:-vllm/vllm-openai:v0.7.3}
+    container_name: ${VLLM_CONTAINER_NAME:-applied-ai-lab-vllm}
+    ipc: host
+    env_file:
+      - ../../Data_analysis/.env
+    environment:
+      NVIDIA_VISIBLE_DEVICES: ${NVIDIA_VISIBLE_DEVICES:-all}
+      NVIDIA_DRIVER_CAPABILITIES: ${NVIDIA_DRIVER_CAPABILITIES:-compute,utility}
+      VLLM_WORKER_MULTIPROC_METHOD: ${VLLM_WORKER_MULTIPROC_METHOD:-spawn}
+      VLLM_API_KEY: ${VLLM_API_KEY:-EMPTY}
+      LAB_HARDWARE_PROFILE: ${LAB_HARDWARE_PROFILE:-single_gpu}
+      LAB_VLLM_MODEL: ${LAB_VLLM_MODEL:-Qwen/Qwen2.5-3B-Instruct}
+      LAB_VLLM_MAX_MODEL_LEN: ${LAB_VLLM_MAX_MODEL_LEN:-auto}
+      LAB_VLLM_GPU_MEMORY_UTILIZATION: ${LAB_VLLM_GPU_MEMORY_UTILIZATION:-0.92}
+      LAB_VLLM_SEED: ${LAB_VLLM_SEED:-0}
+      LAB_VLLM_GENERATION_CONFIG: ${LAB_VLLM_GENERATION_CONFIG:-vllm}
+      LAB_VLLM_OVERRIDE_GENERATION_CONFIG: ${LAB_VLLM_OVERRIDE_GENERATION_CONFIG:-}
+      LAB_VLLM_TENSOR_PARALLEL_SIZE: ${LAB_VLLM_TENSOR_PARALLEL_SIZE:-1}
+      LAB_VLLM_PIPELINE_PARALLEL_SIZE: ${LAB_VLLM_PIPELINE_PARALLEL_SIZE:-1}
+      LAB_VLLM_DTYPE: ${LAB_VLLM_DTYPE:-}
+      LAB_VLLM_MAX_NUM_SEQS: ${LAB_VLLM_MAX_NUM_SEQS:-}
+      LAB_VLLM_TOKENIZER_MODE: ${LAB_VLLM_TOKENIZER_MODE:-}
+      LAB_VLLM_CONFIG_FORMAT: ${LAB_VLLM_CONFIG_FORMAT:-}
+      LAB_VLLM_LOAD_FORMAT: ${LAB_VLLM_LOAD_FORMAT:-}
+      LAB_VLLM_CPU_OFFLOAD_GB: ${LAB_VLLM_CPU_OFFLOAD_GB:-}
+      LAB_VLLM_ENFORCE_EAGER: ${LAB_VLLM_ENFORCE_EAGER:-}
+      LAB_VLLM_DISABLE_CUSTOM_ALL_REDUCE: ${LAB_VLLM_DISABLE_CUSTOM_ALL_REDUCE:-}
+      LAB_VLLM_ENABLE_CHUNKED_PREFILL: ${LAB_VLLM_ENABLE_CHUNKED_PREFILL:-}
+      LAB_VLLM_MAX_NUM_BATCHED_TOKENS: ${LAB_VLLM_MAX_NUM_BATCHED_TOKENS:-}
+      LAB_VLLM_ENABLE_REASONING: ${LAB_VLLM_ENABLE_REASONING:-}
+      LAB_VLLM_REASONING_PARSER: ${LAB_VLLM_REASONING_PARSER:-}
+      VLLM_USE_V1: ${VLLM_USE_V1:-0}
+    volumes:
+      - ${HOME}/.cache/huggingface:/root/.cache/huggingface
+      - ../docker/start_vllm.sh:/opt/applied-ai-lab/start_vllm.sh:ro
+    ports:
+      - "8000:8000"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    entrypoint: ["/bin/sh", "/opt/applied-ai-lab/start_vllm.sh"]
+
+  lab:
+    build:
+      context: ../..
+      dockerfile: local_rlm/docker/lab.Dockerfile
+    container_name: ${LAB_CONTAINER_NAME:-applied-ai-lab-lab}
+    user: "${LAB_UID:-1000}:${LAB_GID:-1000}"
+    env_file:
+      - ../../Data_analysis/.env
+    environment:
+      HOME: /tmp/lab-home
+      HF_HOME: /tmp/lab-home/.cache/huggingface
+      LAB_HARDWARE_PROFILE: ${LAB_HARDWARE_PROFILE:-single_gpu}
+      VLLM_API_KEY: ${VLLM_API_KEY:-EMPTY}
+      VLLM_BASE_URL: ${VLLM_BASE_URL:-http://vllm:8000/v1}
+      VLLM_MODEL: ${LAB_VLLM_MODEL:-Qwen/Qwen2.5-3B-Instruct}
+    depends_on:
+      - vllm
+    working_dir: /workspace
+    volumes:
+      - ../..:/workspace
+      - ${HOME}/.cache/huggingface:/tmp/lab-home/.cache/huggingface
+    stdin_open: true
+    tty: true
+    command: ["bash"]
