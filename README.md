@@ -1,6 +1,6 @@
 # AI Research Portfolio — Nusrat Enam Fairin
 
-M.Sc. Applied Artificial Intelligence student at **Hochschule Heilbronn (HHN)**, Germany
+M.Sc. Applied Artificial Intelligence student at **Hochschule Heilbronn (HHN)**, Germany<br>
 B.Sc. Computer Science and Engineering, International Islamic University Chittagong (2023)
 
 📧 nfairin@stud.hs-heilbronn.de
